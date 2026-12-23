@@ -163,16 +163,22 @@ overrides:
   vite: "catalog:"
   yaml: "catalog:"
   # Fixes for open HIGH/CRITICAL advisories in transitive dependencies (Trivy gate).
-  # parse5 7.3.0 is left out on purpose: its fix is 8.x, and hast-util-raw 9 needs ^7 (breaks markdown tests).
   "@modelcontextprotocol/sdk": 1.32.0
   body-parser: 2.4.0
   cross-spawn: 7.1.1
+  # decode-uri-component 0.5 is ESM-only; query-string 7 is patched below to read its default export.
   decode-uri-component: 0.5.1
-  image-size: 2.0.3
-  mongodb: 6.22.0
+  # hast-util-raw 9.2.2 moves to parse5 8.1 (CVE-2026-133245).
+  hast-util-raw: 9.2.2
+  # metro 0.84.5 no longer depends on image-size 1.x. Keep the single 0.84.5 copy that Expo already uses.
+  "metro@0.84": 0.84.5
+  "metro-config@0.84": 0.84.5
+  "metro-core@0.84": 0.84.5
   compression: 1.8.2
-  domutils: 4.1.0
+  # domutils 4 is ESM-only and no longer re-exports isTag and friends, which css-select 5 and 6 read; patched below.
+  domutils: 4.1.2
   node-forge: 1.4.1
+  # plist 5 is ESM-only without a default export; @electron/osx-sign 2.7.0 is patched below.
   plist: 5.0.1
   proxy-addr: 2.0.8
   seroval: 1.6.8
@@ -180,7 +186,6 @@ overrides:
   source-map-js: 1.2.2
   "undici@>=6 <7": 6.29.1
   "undici@>=7 <8": 7.30.1
-  "undici@>=8 <9": 8.12.2
   "ws@>=7 <8": 7.5.14
   "ws@>=8 <9": 8.23.0
 
@@ -199,6 +204,9 @@ packageExtensions:
       vite: "catalog:"
 
 patchedDependencies:
+  # plist 5 has no default export, so macOS signing (scripts/sign-macos.ts) failed to load.
+  # Drop this when osx-sign depends on plist 5.
+  "@electron/osx-sign@2.7.0": patches/@electron__osx-sign@2.7.0.patch
   "@clerk/expo@4.6.8": patches/@clerk__expo@4.6.8.patch
   "@effect/vitest@4.0.0-rc.115": patches/@effect__vitest@4.0.0-rc.115.patch
   "@expo/metro-config@57.0.12": patches/@expo__metro-config@57.0.12.patch
@@ -209,12 +217,17 @@ patchedDependencies:
   "@react-native-menu/menu@2.0.0": patches/@react-native-menu__menu@2.0.0.patch
   "@react-navigation/native-stack@7.17.6": patches/@react-navigation%2Fnative-stack@7.17.6.patch
   dbus-next@0.10.2: patches/dbus-next@0.10.2.patch
+  # Re-exports the domhandler type guards that css-select expects on its default adapter.
+  # Drop this when every css-select in the lockfile is 7 or later.
+  domutils@4.1.2: patches/domutils@4.1.2.patch
   effect@4.0.0-rc.115: patches/effect@4.0.0-rc.115.patch
   expo-audio@57.0.4: patches/expo-audio@57.0.4.patch
   expo-modules-core@57.0.14: patches/expo-modules-core@57.0.14.patch
   expo-notifications@57.0.15: patches/expo-notifications@57.0.15.patch
   expo-sharing@57.0.17: patches/expo-sharing@57.0.17.patch
   expo-widgets@57.0.15: patches/expo-widgets@57.0.15.patch
+  # Reads the default export of the ESM-only decode-uri-component 0.5. Used by @react-navigation/core for deep links.
+  query-string@7.1.3: patches/query-string@7.1.3.patch
   react-native-gesture-handler@2.32.0: patches/react-native-gesture-handler@2.32.0.patch
   react-native-keyboard-controller@1.21.13: patches/react-native-keyboard-controller@1.21.13.patch
   react-native-nitro-modules@0.35.9: patches/react-native-nitro-modules@0.35.9.patch

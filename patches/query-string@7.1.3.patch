@@ -1,0 +1,15 @@
+diff --git a/index.js b/index.js
+--- a/index.js
++++ b/index.js
+@@ -1,8 +1,10 @@
+ 'use strict';
+ const strictUriEncode = require('strict-uri-encode');
+-const decodeComponent = require('decode-uri-component');
++const decodeUriComponentModule = require('decode-uri-component');
+ const splitOnFirst = require('split-on-first');
+ const filterObject = require('filter-obj');
++
++const decodeComponent = decodeUriComponentModule.default || decodeUriComponentModule;
+ 
+ const isNullOrUndefined = value => value === null || value === undefined;
+ 

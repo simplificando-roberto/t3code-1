@@ -1,0 +1,50 @@
+diff --git a/dist/pkg-utils/pkg.js b/dist/pkg-utils/pkg.js
+index c6ae0c3..74020c6 100644
+--- a/dist/pkg-utils/pkg.js
++++ b/dist/pkg-utils/pkg.js
+@@ -1,6 +1,6 @@
+ import fs from 'node:fs';
+ import path from 'node:path';
+-import plist from 'plist';
++import * as plist from 'plist';
+ import { walkTree, cpioOrder } from './walk.js';
+ import { cpioStream, newCpioWriteResult } from './cpio-writer.js';
+ import { gzipStream } from './gzip.js';
+diff --git a/dist/sign.js b/dist/sign.js
+index 7756461..f1e292f 100644
+--- a/dist/sign.js
++++ b/dist/sign.js
+@@ -1,7 +1,7 @@
+ import fs from 'node:fs';
+ import os from 'node:os';
+ import path from 'node:path';
+-import plist from 'plist';
++import * as plist from 'plist';
+ import semver from 'semver';
+ import { debugLog, debugWarn, getAppContentsPath, execFileAsync, validateOptsApp, validateOptsPlatform, walk, } from './util.js';
+ import { Identity, findIdentities } from './util-identities.js';
+diff --git a/dist/util-entitlements.js b/dist/util-entitlements.js
+index ad9014a..7fc24de 100644
+--- a/dist/util-entitlements.js
++++ b/dist/util-entitlements.js
+@@ -1,7 +1,7 @@
+ import fs from 'node:fs';
+ import os from 'node:os';
+ import path from 'node:path';
+-import plist from 'plist';
++import * as plist from 'plist';
+ import { debugLog, getAppContentsPath } from './util.js';
+ const preAuthMemo = new Map();
+ /**
+diff --git a/dist/util-provisioning-profiles.js b/dist/util-provisioning-profiles.js
+index 9bddcef..811817e 100644
+--- a/dist/util-provisioning-profiles.js
++++ b/dist/util-provisioning-profiles.js
+@@ -1,6 +1,6 @@
+ import fs from 'node:fs';
+ import path from 'node:path';
+-import plist from 'plist';
++import * as plist from 'plist';
+ import { debugLog, debugWarn, getAppContentsPath, compactFlattenedList, execFileAsync, } from './util.js';
+ export class ProvisioningProfile {
+     filePath;
