@@ -84,7 +84,7 @@ minimumReleaseAgeExclude:
   - expo-updates@57.0.19
   - expo@57.0.18
   - expo-widgets@57.0.15
-  - electron@44.4.2
+  - electron@44.9.1
   - "@anthropic-ai/claude-agent-sdk@0.3.276"
   - "@alchemy.run/cloudflare-runtime@2.0.0-beta.79"
   - "@alchemy.run/floci@2.0.0-beta.79"
@@ -162,6 +162,27 @@ overrides:
   tailwindcss: "catalog:"
   vite: "catalog:"
   yaml: "catalog:"
+  # Fixes for open HIGH/CRITICAL advisories in transitive dependencies (Trivy gate).
+  # parse5 7.3.0 is left out on purpose: its fix is 8.x, and hast-util-raw 9 needs ^7 (breaks markdown tests).
+  "@modelcontextprotocol/sdk": 1.32.0
+  body-parser: 2.4.0
+  cross-spawn: 7.1.1
+  decode-uri-component: 0.5.1
+  image-size: 2.0.3
+  mongodb: 6.22.0
+  compression: 1.8.2
+  domutils: 4.1.0
+  node-forge: 1.4.1
+  plist: 5.0.1
+  proxy-addr: 2.0.8
+  seroval: 1.6.8
+  shell-quote: 1.11.0
+  source-map-js: 1.2.2
+  "undici@>=6 <7": 6.29.1
+  "undici@>=7 <8": 7.30.1
+  "undici@>=8 <9": 8.12.2
+  "ws@>=7 <8": 7.5.14
+  "ws@>=8 <9": 8.23.0
 
 packageExtensions:
   "@clerk/expo@*":
